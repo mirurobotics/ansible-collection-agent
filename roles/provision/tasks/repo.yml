@@ -18,7 +18,7 @@
     update_cache: true
     cache_valid_time: 3600
   become: true
-  # Lines are "<package>[:<arch>] <want> ok installed"; held packages count.
+  # Lines are "<package> <want> ok installed"; held packages count.
   when: >-
     miru_apt_prerequisites | difference(
       miru_apt_prereqs.stdout_lines
