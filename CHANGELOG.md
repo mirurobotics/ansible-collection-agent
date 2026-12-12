@@ -11,6 +11,18 @@
   changed, when the pinned version isn't installed yet, or (at most hourly)
   when `miru_agent_version` is `latest`. A device that already has the pinned
   version runs no `apt-get update` at all.
+- `provision` role: trust only the Miru apt signing key shipped in the
+  collection (fingerprint `E22364434156326AF2A2E5E700F944031FFB3AA0`). The
+  role used to download the key from the same bucket as the packages, so
+  anyone who could write the bucket could replace the key and the index
+  together and get root on every device the role provisions. The role now
+  copies the pinned key to `/etc/apt/keyrings/miru.asc`, the path the
+  downloaded key was written to, so existing devices keep the same apt
+  source and the downloaded key is overwritten. Breaking: the
+  `miru_apt_key_url` variable is removed. Passed as a role parameter, it now
+  fails argument validation; set anywhere else (inventory, `vars`,
+  `--extra-vars`), it is ignored. A mirror set in `miru_apt_url` must be
+  signed by the Miru key, or `apt-get update` fails.
 
 ## 0.1.4 (2026-11-11)
 

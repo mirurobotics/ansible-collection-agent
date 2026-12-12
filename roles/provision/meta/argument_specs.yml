@@ -47,10 +47,6 @@ argument_specs:
         type: str
         default: "https://packages.mirurobotics.com/apt"
         description: Miru apt repository URL.
-      miru_apt_key_url:
-        type: str
-        default: "https://packages.mirurobotics.com/apt/miru.gpg"
-        description: URL of the Miru apt signing key.
       miru_apt_architecture:
         type: str
         description: Debian architecture for the apt source. Auto-detected by default.
