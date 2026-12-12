@@ -12,9 +12,9 @@
 
 # Skip apt entirely when the pinned version is already installed. Otherwise
 # refresh the index first: at most hourly for "latest" on a device that
-# already has the agent and an unchanged Miru repo, and always in every other
-# case (first install, a version bump, a changed repo, or a run whose earlier
-# refresh failed).
+# already has the agent and an unchanged Miru repo and key, and always in every
+# other case (first install, a version bump, a changed repo or key, or a run
+# whose earlier refresh failed).
 - name: Install miru-agent
   ansible.builtin.apt:
     name: "miru-agent{% if miru_agent_version != 'latest' %}={{ miru_agent_version }}{% endif %}"
@@ -25,6 +25,7 @@
         3600
         if miru_agent_version == 'latest'
           and miru_apt_repo is not changed
+          and miru_apt_key is not changed
           and miru_agent_installed.stdout is match('[^ ]+ ok installed[|]')
         else 0
       }}
