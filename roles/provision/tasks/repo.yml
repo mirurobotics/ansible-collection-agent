@@ -27,6 +27,25 @@
       | list
     ) | length > 0
 
+- name: Ensure the apt keyrings directory exists
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  become: true
+
+- name: Install the Miru apt signing key
+  ansible.builtin.copy:
+    src: miru.asc
+    dest: /etc/apt/keyrings/miru.asc
+    owner: root
+    group: root
+    mode: "0644"
+  become: true
+  register: miru_apt_key
+
 - name: Add the Miru apt repository
   ansible.builtin.deb822_repository:
     name: miru
@@ -35,6 +54,6 @@
     suites: stable
     components: main
     architectures: "{{ miru_apt_architecture }}"
-    signed_by: "{{ miru_apt_key_url }}"
+    signed_by: /etc/apt/keyrings/miru.asc
   become: true
   register: miru_apt_repo
