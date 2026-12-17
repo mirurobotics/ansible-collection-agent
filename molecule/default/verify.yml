@@ -14,9 +14,11 @@
         path: /etc/apt/sources.list.d/miru.sources
       register: miru_sources
 
-    - name: Assert the Miru apt source is present
+    - name: Assert the Miru apt source is present and world-readable
       ansible.builtin.assert:
-        that: miru_sources.stat.exists
+        that:
+          - miru_sources.stat.exists
+          - miru_sources.stat.mode == "0644"
 
     - name: Check if the device is already provisioned
       ansible.builtin.command:

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- `provision` role: set the mode of `/etc/apt/sources.list.d/miru.sources`
+  to `0644` explicitly, so non-root apt commands such as `apt list` can read
+  it. ansible-core's `deb822_repository` already defaults to `0644`; the role
+  now states it, and the molecule test checks it.
 - `provision` role: skip the apt index refresh when `ca-certificates` and
   `python3-debian` are already installed. The `apt` module refreshes the
   index before it checks what is installed, so every run on a set-up device

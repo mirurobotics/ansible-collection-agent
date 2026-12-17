@@ -55,5 +55,6 @@
     components: main
     architectures: "{{ miru_apt_architecture }}"
     signed_by: /etc/apt/keyrings/miru.asc
+    mode: "0644"
   become: true
   register: miru_apt_repo
