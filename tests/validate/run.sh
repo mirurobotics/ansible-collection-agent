@@ -9,20 +9,20 @@ playbook=tests/validate/playbook.yml
 export ANSIBLE_CONFIG="${root}/ansible.cfg"
 
 run_ok() {
-  local name="$1"
-  shift
-  echo "==> expect ok: ${name}"
-  ansible-playbook "$playbook" "$@"
+    local name="$1"
+    shift
+    echo "==> expect ok: ${name}"
+    ansible-playbook "$playbook" "$@"
 }
 
 run_fail() {
-  local name="$1"
-  shift
-  echo "==> expect fail: ${name}"
-  if ansible-playbook "$playbook" "$@"; then
-    echo "expected failure, playbook succeeded: ${name}" >&2
-    exit 1
-  fi
+    local name="$1"
+    shift
+    echo "==> expect fail: ${name}"
+    if ansible-playbook "$playbook" "$@"; then
+        echo "expected failure, playbook succeeded: ${name}" >&2
+        exit 1
+    fi
 }
 
 # required arguments
