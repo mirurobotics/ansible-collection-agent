@@ -81,3 +81,8 @@ jobs:
         env:
           MOLECULE_DISTRO: ubuntu2404
           MIRU_API_KEY: ${{ secrets.MIRU_API_KEY }}
+
+  surface-lint:
+    uses: mirurobotics/workflows/.github/workflows/surface-lint.yml@dd460a63d5a82308d4353012673d7f4a0749ad32
+    with:
+      runs-on: ubuntu-latest
