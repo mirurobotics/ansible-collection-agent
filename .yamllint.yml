@@ -3,6 +3,7 @@ rules:
   document-start:
     present: false
   line-length:
+    max: 160
     level: warning
     allow-non-breakable-inline-mappings: true
   truthy:
